@@ -19,36 +19,53 @@
 @font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/schibsted-800.woff2) format('woff2')}
 :root{
   --bg:#FFFFFF; --band:#EAF2EB; --titel:#14301E; --tekst:#1B211C; --zacht:#4F5C52; --stil:#5F6A61;
-  --lijn:#E6E9E5; --veld:#F2F4F1; --primair:#1E5B3B; --offline:#8A4206;
+  --lijn:#E6E9E5; --veld:#F2F4F1; --primair:#1E5B3B; --offline:#8A4206; --rand:#D3E1D5;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--tekst);font-family:'Schibsted Grotesk',-apple-system,BlinkMacSystemFont,sans-serif;-webkit-text-size-adjust:100%;touch-action:manipulation}
 button,input{touch-action:manipulation}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 .band{background:var(--band);padding:calc(env(safe-area-inset-top) + 16px) 20px 16px}
+#kop{padding-bottom:4px}
+.plak{position:sticky;top:0;z-index:3;background:var(--band);margin-top:calc(-1 * env(safe-area-inset-top));padding:calc(env(safe-area-inset-top) + 8px) 20px 12px;border-bottom:1px solid var(--rand)}
+#kop{position:relative;z-index:4}
 .band h1{margin:0;font-size:32px;font-weight:800;letter-spacing:-0.03em;line-height:38px;color:var(--titel)}
 .sub{display:flex;align-items:center;gap:6px;font-size:15px;line-height:20px;color:var(--zacht);min-height:20px}
 .sub .off{display:flex;align-items:center;gap:4px;color:var(--offline)}
-.invoer{display:flex;align-items:center;gap:10px;margin-top:16px;height:48px;padding:0 14px;background:#FFFFFF;border-radius:10px}
-.plusknop{width:44px;height:44px;margin:0 -12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border-radius:10px}
-.invoer input{border:0;outline:0;background:transparent;font:inherit;font-size:17px;flex:1;min-width:0;color:var(--tekst)}
+.invoer{display:flex;align-items:center;gap:4px;height:48px;padding:0 4px 0 14px;background:#FFFFFF;border-radius:10px;box-shadow:inset 0 0 0 1px var(--rand);transition:box-shadow .15s}
+.invoer:focus-within{box-shadow:inset 0 0 0 2px var(--primair)}
+.plusknop{width:44px;height:48px;margin-right:-2px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.plusknop svg{width:36px;height:36px;padding:8px;border-radius:7px;background:var(--primair);stroke:#FFFFFF;transition:background .15s,stroke .15s,transform .15s}
+.invoer input:placeholder-shown + .plusknop svg{background:var(--band);stroke:var(--primair)}
+.plusknop:active svg{transform:scale(.92)}
+.invoer input{height:48px;padding:0;border:0;outline:0;background:transparent;font:inherit;font-size:17px;flex:1;min-width:0;color:var(--tekst)}
 .invoer input::placeholder{color:var(--stil)}
-.kop{display:flex;align-items:center;gap:8px;padding:28px 20px 8px;font-size:14px;font-weight:600;color:var(--zacht);line-height:20px}
+.kop{position:sticky;top:calc(env(safe-area-inset-top) + 69px);z-index:2;display:flex;align-items:center;height:36px;padding:0 20px;font-size:15px;font-weight:700;letter-spacing:-0.005em;color:var(--zacht);line-height:20px}
+.kop.mand{background:var(--veld)}
 .dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
 .rij{display:flex;align-items:center;gap:12px;width:100%;padding:0 0 0 20px;text-align:left;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.cirkel{width:24px;height:24px;border-radius:50%;border:2px solid;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.cirkel{width:26px;height:26px;border-radius:50%;border:2px solid;flex-shrink:0;display:flex;align-items:center;justify-content:center}
 .inhoud{display:flex;align-items:center;flex:1;min-width:0;min-height:52px;border-bottom:1px solid var(--lijn);padding-right:20px;gap:12px}
-.naam{font-size:17px;flex:1;min-width:0;overflow-wrap:anywhere}
-.qty{font-size:15px;color:var(--stil);font-variant-numeric:tabular-nums}
+.naam{font-size:18px;line-height:24px;padding:4px 0;flex:1;min-width:0;overflow-wrap:anywhere}
+.qty{font-size:17px;font-weight:600;color:var(--tekst);white-space:nowrap;font-variant-numeric:tabular-nums}
 .rij.af{color:var(--stil)}
-.rij,.kop{background:#FFFFFF}
-.rij{transition:color .2s}
+.rij.af .qty{color:var(--stil);font-weight:400}
+.rij.af .inhoud{min-height:46px}
+.rij{background:#FFFFFF;transition:color .2s}
+.rij:active .naam,.rij:active .cirkel{opacity:.55}
+.naam,.cirkel{transition:opacity .12s}
+.rij:has(+ .kop) .inhoud{border-bottom-color:transparent}
 .cirkel{position:relative}
 .ring{position:absolute;inset:-2px;border-radius:50%;border:2px solid;pointer-events:none}
-.rij.af .naam{text-decoration:line-through}
-.leeg{padding:48px 20px;font-size:15px;line-height:22px;color:var(--stil)}
-.balk{position:fixed;left:0;right:0;bottom:0;background:#FFFFFF;border-top:1px solid var(--lijn);padding:12px 20px calc(env(safe-area-inset-bottom) + 12px)}
-.balk button{width:100%;height:52px;border-radius:10px;background:var(--primair);color:#FFFFFF;font-size:17px;font-weight:600}
+.rij.af .naam{font-size:17px;text-decoration:line-through;text-decoration-color:#A9B3AB}
+.leeg{padding:40px 20px;font-size:17px;line-height:25px;color:var(--zacht)}
+.leeg h2{margin:0 0 6px;font-size:24px;line-height:30px;font-weight:700;letter-spacing:-0.02em;color:var(--titel)}
+.leeg p{margin:0 0 12px;max-width:34ch}
+.leeg b{font-weight:600;color:var(--tekst)}
+.balk{z-index:4;position:fixed;left:0;right:0;bottom:0;background:#FFFFFF;border-top:1px solid var(--lijn);padding:12px 20px calc(env(safe-area-inset-bottom) + 12px)}
+.balk button{width:100%;height:52px;border-radius:10px;background:var(--primair);color:#FFFFFF;font-size:17px;font-weight:600;transition:background .25s,color .25s,transform .15s}
+.balk.bezig button{background:var(--band);color:var(--primair)}
+.balk button:active{transform:scale(.985)}
 .ruimte{height:24px}
 .ruimte.met-balk{height:calc(env(safe-area-inset-bottom) + 100px)}
 .hint{margin-top:8px;font-size:14px;line-height:20px;color:var(--zacht)}
@@ -59,29 +76,37 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .sugs::-webkit-scrollbar{display:none}
 .sugs:empty{display:none}
 .sugs button{flex-shrink:0;height:40px;padding:0 14px;border-radius:10px;background:#FFFFFF;font-size:15px;color:var(--tekst);display:flex;align-items:center;gap:8px;white-space:nowrap}
-.toast{position:fixed;left:20px;right:20px;bottom:calc(env(safe-area-inset-bottom) + 16px);background:#1B211C;color:#FFFFFF;border-radius:10px;padding:0 6px 0 16px;min-height:52px;display:flex;align-items:center;gap:12px;font-size:15px;z-index:5}
+.toast{position:fixed;left:20px;right:20px;bottom:calc(env(safe-area-inset-bottom) + 16px);background:#1B211C;color:#FFFFFF;border-radius:10px;padding:0 6px 0 16px;min-height:52px;display:flex;align-items:center;gap:12px;font-size:15px;z-index:5;transition:bottom .24s cubic-bezier(.2,.8,.2,1)}
+.balk:not([hidden]):not([data-weg]) ~ .toast{bottom:calc(env(safe-area-inset-bottom) + 88px)}
 .toast[hidden]{display:none}
 .toast button{margin-left:auto;height:44px;padding:0 10px;color:#BFE3C6;font-weight:600;font-size:15px;white-space:nowrap}
 .overlay{position:fixed;inset:0;background:rgba(20,30,22,.45);display:flex;flex-direction:column;justify-content:flex-end;z-index:10}
 .overlay[hidden]{display:none}
-.sheet{box-shadow:0 160px 0 0 #FFFFFF;background:#FFFFFF;border-radius:16px 16px 0 0;padding:8px 20px calc(env(safe-area-inset-bottom) + 20px);max-height:92vh;overflow-y:auto;display:flex;flex-direction:column;gap:24px}
+.sheet{box-shadow:0 160px 0 0 #FFFFFF;background:#FFFFFF;border-radius:16px 16px 0 0;padding:8px 20px calc(env(safe-area-inset-bottom) + 20px);max-height:92vh;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:20px}
 .greep{width:36px;height:5px;border-radius:3px;background:#D3D8D2;align-self:center;flex-shrink:0}
 .sheetkop{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:-8px}
 .sheetkop h2{margin:0;font-size:24px;font-weight:700;letter-spacing:-0.02em;display:flex;align-items:center;gap:10px;min-width:0;overflow-wrap:anywhere}
 .sheetkop .dot{width:12px;height:12px}
 .tekstknop{height:44px;padding:0 4px;font-size:17px;font-weight:600;color:var(--primair)}
-.label{font-size:14px;font-weight:600;color:var(--zacht);line-height:20px;margin-bottom:10px}
+.label{font-size:15px;font-weight:600;color:var(--zacht);line-height:20px;margin-bottom:8px}
 .stepper{display:flex;gap:8px}
 .stepper button,.stepper output{height:48px;border-radius:10px;background:var(--veld);display:flex;align-items:center;justify-content:center}
 .stepper button{width:52px}
 .stepper output{flex:1;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
 .raster{display:grid;gap:6px;margin-top:8px}
+.raster.zes{gap:0;padding:3px;border-radius:10px;background:var(--veld)}
+.raster.zes .keuze{height:42px;border-radius:7px;padding:0;background:none}
+.raster.zes .keuze.aan{background:var(--primair);color:#FFFFFF}
+.raster.twee{gap:0 8px;margin:0 -10px}
 .raster.zes{grid-template-columns:repeat(6,minmax(0,1fr))}
 .raster.twee{grid-template-columns:repeat(2,minmax(0,1fr))}
 .keuze{height:44px;border-radius:10px;background:var(--veld);font-size:15px;border:2px solid transparent;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 8px;white-space:nowrap;overflow:hidden}
-.raster.twee .keuze{justify-content:flex-start;font-size:13px}
-.keuze.aan{background:#FFFFFF;font-weight:600}
-.weg{height:52px;border-radius:10px;background:#FCEDEB;color:#A8261B;font-size:17px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;flex-shrink:0}
+.raster.twee .keuze{justify-content:flex-start;height:40px;padding:0 10px;border:0;background:none;font-size:15px}
+@media(max-width:389px){.raster.twee{gap:0}.raster.twee .keuze{font-size:14px;gap:6px;letter-spacing:-0.01em}}
+@media(max-width:350px){.raster.twee .keuze{font-size:13px}}
+.keuze.aan{font-weight:600}
+.stepper button:active,.keuze:not(.aan):active,.weg:active{filter:brightness(.95)}
+.weg{height:48px;border-radius:10px;background:#FCEDEB;color:#A8261B;font-size:17px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;flex-shrink:0}
 .pagina{position:fixed;inset:0;background:#FFFFFF;overflow-y:auto;z-index:20}
 .pagina[hidden]{display:none}
 .terug{display:inline-flex;align-items:center;gap:4px;height:44px;margin-left:-6px;font-size:17px;font-weight:500;color:var(--primair)}
@@ -96,19 +121,21 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 </style>
 </head>
 <body>
-<header class="band">
+<header class="band" id="kop">
   <div class="topregel">
     <h1>Boodschappen</h1>
     <button class="icoonknop" id="openInst" type="button" aria-label="Instellingen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#14301E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
   </div>
   <div class="sub" id="sub"></div>
+</header>
+<div class="plak">
   <form class="invoer" id="form" autocomplete="off">
-    <button class="plusknop" id="plus" type="submit" aria-label="Toevoegen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E5B3B" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
     <input id="invoer" aria-label="Item toevoegen" placeholder="Wat moet er nog bij?" enterkeyhint="done" maxlength="60" autocapitalize="sentences" autocorrect="on">
+    <button class="plusknop" id="plus" type="submit" aria-label="Toevoegen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
   </form>
   <div class="sugs" id="sugs"></div>
   <div class="hint" id="hint" aria-live="polite"></div>
-</header>
+</div>
 <main id="lijst"></main>
 <div class="balk" id="balk" hidden><button id="klaar" type="button">Klaar met winkelen</button></div>
 <div class="toast" id="toast" role="status" hidden><span id="toastTekst"></span><button id="toastKnop" type="button">Ongedaan maken</button></div>
@@ -127,6 +154,8 @@ const CATS = [
   ['diepvries', 'Diepvries', '#2F86B8'], ['huishouden', 'Huishouden', '#7660AA'],
   ['verzorging', 'Verzorging', '#A0529E'], ['overige', 'Overige', '#6E7A70']
 ];
+// Mengt twee hexkleuren: deel 1 = helemaal a, deel 0 = helemaal b.
+const meng = (a, b, deel) => '#' + [1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * deel + parseInt(b.slice(i, i + 2), 16) * (1 - deel)).toString(16).padStart(2, '0')).join('');
 const CAT = Object.fromEntries(CATS.map(([id, naam, kleur]) => [id, { id, naam, kleur }]));
 
 // ---------- Woordenlijst (Vlaams) ----------
@@ -389,6 +418,7 @@ function renderSub() {
   const open = zicht.filter((i) => !i.afgevinkt).length;
   const af = zicht.length - open;
   let tekst = af > 0 ? `${open} te gaan` : `${open} ${open === 1 ? 'item' : 'items'}`;
+  if (af && !open) tekst = 'Alles ligt in het mandje';
   if (!S.geladen) tekst = 'Laden…';
   const lang = S.sync.wachtend > 0 && Date.now() - S.sync.sinds > 2500;
   let status = '';
@@ -405,7 +435,7 @@ function rijHtml(it, af) {
   const cirkel = toon
     ? `<span class="cirkel" style="background:${kleur};border-color:${kleur}">${VINK}</span>`
     : `<span class="cirkel" style="border-color:${kleur}"></span>`;
-  return `<button class="rij${toon ? ' af' : ''}" data-id="${esc(it.id)}" aria-pressed="${toon}">${cirkel}<span class="inhoud"><span class="naam">${esc(it.naam)}</span><span class="qty">${esc(qtyTekst(it))}</span></span></button>`;
+  return `<button class="rij${toon ? ' af' : ''}" data-id="${esc(it.id)}" aria-pressed="${toon}">${cirkel}<span class="inhoud"><span class="naam">${esc(it.naam)}</span><span class="qty">${esc(qtyTekst(it) + (it.hoeveelheid != null && qtyTekst(it) === String(it.hoeveelheid).replace('.', ',') ? '×' : ''))}</span></span></button>`;
 }
 
 function render() {
@@ -416,22 +446,23 @@ function render() {
   const open = zicht.filter((i) => !i.afgevinkt);
   const mandje = zicht.filter((i) => i.afgevinkt).sort((a, b) => (b.afgevinktOp || 0) - (a.afgevinktOp || 0));
   let html = S.fout ? `<div class="fout">${esc(S.fout)}</div>` : '';
-  if (S.geladen && zicht.length === 0) html += '<div class="leeg">De lijst is leeg. Typ hierboven wat er nog bij moet.</div>';
+  if (S.geladen && zicht.length === 0) html += '<div class="leeg"><h2>De lijst is leeg</h2><p>Typ hierboven wat er bij moet. Een hoeveelheid mag erbij, zoals <b>2 melk</b> of <b>500 g gehakt</b>.</p><p>Houd een item ingedrukt om het aan te passen.</p></div>';
   const volgorde = [...S.volgorde.filter((c) => c !== 'overige'), 'overige'];
   for (const cid of volgorde) {
     const groep = open.filter((i) => (CAT[i.categorie] ? i.categorie : 'overige') === cid).sort(vergelijk);
     if (!groep.length) continue;
-    html += `<div class="kop"><span class="dot" style="background:${CAT[cid].kleur}"></span>${esc(CAT[cid].naam)}</div>`;
+    html += `<div class="kop" style="background:${meng(CAT[cid].kleur, '#FFFFFF', .14)};color:${meng(CAT[cid].kleur, '#0F1A12', .68)}">${esc(CAT[cid].naam)}</div>`;
     html += groep.map((it) => rijHtml(it, false)).join('');
   }
   if (mandje.length) {
-    html += `<div class="kop">In mandje · ${mandje.length}</div>`;
+    html += `<div class="kop mand">In mandje · ${mandje.length}</div>`;
     html += mandje.map((it) => rijHtml(it, true)).join('');
   }
   html += `<div class="ruimte${mandje.length ? ' met-balk' : ''}"></div>`;
   $('lijst').innerHTML = html;
   if (S.geladen) getoond = true;
   if (voor) speelFlip(voor, st);
+  if (mandje.length) $('balk').classList.toggle('bezig', open.length > 0);
   zetBalk(mandje.length > 0, st);
 }
 
@@ -592,10 +623,10 @@ function renderDetail() {
     <div class="sheetkop"><h2><span class="dot" style="background:${cat.kleur}"></span><span>${esc(it.naam)}</span></h2><button class="tekstknop" type="button" data-actie="sluit">Klaar</button></div>
     <div><div class="label">Hoeveelheid</div>
       <div class="stepper"><button type="button" data-actie="min" aria-label="Minder">${min}</button><output>${esc(it.hoeveelheid == null ? 'geen' : qtyTekst(it))}</output><button type="button" data-actie="plus" aria-label="Meer">${plus}</button></div>
-      <div class="raster zes">${EENHEID_KNOPPEN.map((k) => `<button type="button" class="keuze${k === e ? ' aan' : ''}" data-eenheid="${k}"${k === e ? ' style="border-color:#1E5B3B"' : ''}>${k}</button>`).join('')}</div>
+      <div class="raster zes">${EENHEID_KNOPPEN.map((k) => `<button type="button" class="keuze${k === e ? ' aan' : ''}" data-eenheid="${k}" aria-pressed="${k === e}">${k}</button>`).join('')}</div>
     </div>
     <div><div class="label">Categorie</div>
-      <div class="raster twee">${CATS.map(([cid, naam, kleur]) => `<button type="button" class="keuze${cid === it.categorie ? ' aan' : ''}" data-cat="${cid}"${cid === it.categorie ? ` style="border-color:${kleur}"` : ''}><span class="dot" style="background:${kleur}"></span>${esc(naam)}</button>`).join('')}</div>
+      <div class="raster twee">${CATS.map(([cid, naam, kleur]) => `<button type="button" class="keuze${cid === it.categorie ? ' aan' : ''}" data-cat="${cid}" aria-pressed="${cid === it.categorie}"${cid === it.categorie ? ` style="background:${meng(kleur, '#FFFFFF', .16)};color:${meng(kleur, '#0F1A12', .68)}"` : ''}><span class="dot" style="background:${kleur}"></span>${esc(naam)}</button>`).join('')}</div>
     </div>
     <button type="button" class="weg" data-actie="verwijder">${vuilbak}Verwijderen van de lijst</button>`;
 }
@@ -725,6 +756,7 @@ window.__fbFout = function (e) {
 };
 
 // ---------- Events ----------
+document.addEventListener('touchstart', () => {}, { passive: true }); // iOS toont :active pas met een touch-luisteraar
 $('form').addEventListener('submit', (e) => {
   e.preventDefault();
   if (voegToe($('invoer').value)) $('invoer').value = '';

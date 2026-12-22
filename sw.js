@@ -1,9 +1,9 @@
 // Service worker: laat de app opstarten zonder bereik.
 // Bij elke nieuwe versie van de app: verhoog VERSIE, anders blijft iOS de oude tonen.
-const VERSIE = 'boodschappen-v6';
+const VERSIE = 'boodschappen-v7';
 const FIREBASE = '12.19.0';
-const EIGEN = ['./', './index.html', './manifest.webmanifest', './icon-1024.png?v=2',
-  './fonts/schibsted-400.woff2', './fonts/schibsted-600.woff2', './fonts/schibsted-700.woff2', './fonts/schibsted-800.woff2'];
+const EIGEN = ['./', './index.html', './manifest.webmanifest', './icon-1024.png?v=2'];
+const LETTERS = ['./fonts/schibsted-400.woff2', './fonts/schibsted-600.woff2', './fonts/schibsted-700.woff2', './fonts/schibsted-800.woff2'];
 const EXTERN = [
   `https://www.gstatic.com/firebasejs/${FIREBASE}/firebase-app.js`,
   `https://www.gstatic.com/firebasejs/${FIREBASE}/firebase-firestore.js`
@@ -13,7 +13,8 @@ self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
     const cache = await caches.open(VERSIE);
     await cache.addAll(EIGEN);
-    // Externe bestanden: los proberen, een mislukte download mag de installatie niet blokkeren.
+    // Lettertypes en externe bestanden: los proberen, een mislukte download mag de installatie niet blokkeren.
+    await Promise.all(LETTERS.map((u) => cache.add(u).catch(() => {})));
     await Promise.all(EXTERN.map((u) => cache.add(new Request(u, { mode: 'cors' })).catch(() => {})));
     self.skipWaiting();
   })());
